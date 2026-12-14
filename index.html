@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>محطة سامح الحديدي للخرسانة الجاهزة وحديد التسليح - بوابة الجودة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
+  input, select, textarea { font-size: 16px !important; }
+  body { background-color: #0b0f19; color: #f8fafc; margin: 0; padding-bottom: 60px; }
+  .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+  .card-dark { background: #131a2a; border: 1px solid #1e293b; border-radius: 16px; }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .card-dark { background: #fff !important; border: 1px solid #ccc !important; color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- شاشة تسجيل الدخول / إنشاء حساب -->
+<div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
+  <div class="card-dark w-full max-w-md p-6 shadow-2xl border-amber-500/30">
+    <div class="text-center mb-6">
+      <div class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-black border-2 border-amber-500 flex items-center justify-center shadow-lg">
+        <svg viewBox="0 0 100 100" class="w-14 h-14">
+          <path d="M50 8 L62 24 L55 24 L55 85 L45 85 L45 24 L38 24 Z" fill="#f59e0b"/>
+          <rect x="28" y="25" width="9" height="60" fill="#f59e0b"/>
+          <rect x="63" y="25" width="9" height="60" fill="#f59e0b"/>
+          <rect x="28" y="50" width="44" height="9" fill="#f59e0b"/>
+          <ellipse cx="50" cy="56" rx="42" ry="34" fill="none" stroke="#f59e0b" stroke-width="5"/>
+        </svg>
+      </div>
+      <h1 id="authCompanyName" class="text-xl font-extrabold text-amber-400">محطة سامح الحديدي للخرسانة الجاهزة وحديد التسليح</h1>
+      <p class="text-xs text-slate-400 mt-1">الخبرة بتفرق - Since 1990 | بوابة إدارة الجودة والمعمل</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1 rounded-xl mb-5">
+      <button onclick="switchAuthMode('login')" id="tabLogin" class="py-2 rounded-lg font-bold text-sm gold-gradient text-black">تسجيل دخول</button>
+      <button onclick="switchAuthMode('register')" id="tabRegister" class="py-2 rounded-lg font-bold text-sm text-slate-300">إنشاء حساب جديد</button>
+    </div>
+
+    <!-- نموذج تسجيل الدخول -->
+    <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">المسمى الوظيفي</label>
+        <select id="loginRole" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+          <option value="مدير الجودة">مدير الجودة</option>
+          <option value="مهندس جودة">مهندس جودة</option>
+          <option value="مشرف جودة">مشرف جودة</option>
+          <option value="فني معمل">فني معمل</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">الاسم بالكامل</label>
+        <input type="text" id="loginName" required placeholder="اكتب اسمك هنا..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">كلمة المرور</label>
+        <input type="password" id="loginPass" required placeholder="••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+      </div>
+      <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+        <input type="checkbox" id="rememberMe" checked class="accent-amber-500 w-4 h-4">
+        <span>حفظ كلمة المرور والدخول التلقائي</span>
+      </label>
+      <button type="submit" class="w-full gold-gradient text-black font-extrabold py-3 rounded-xl shadow-lg">دخول البوابة</button>
+    </form>
+
+    <!-- نموذج إنشاء حساب جديد -->
+    <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 hidden">
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">المسمى الوظيفي</label>
+        <select id="regRole" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <option value="فني معمل">فني معمل</option>
+          <option value="مشرف جودة">مشرف جودة</option>
+          <option value="مهندس جودة">مهندس جودة</option>
+          <option value="مدير الجودة">مدير الجودة</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">الاسم بالكامل</label>
+        <input type="text" id="regName" required placeholder="مثال: شعبان محمد جابر" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">رقم الهاتف</label>
+        <input type="tel" id="regPhone" required placeholder="01xxxxxxxxx" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">اختر كلمة المرور الخاصة بك</label>
+        <input type="password" id="regPass" required placeholder="اكتب كلمة مرور من اختيارك" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">الصورة الشخصية (اختياري)</label>
+        <input type="file" id="regPhoto" accept="image/*" class="w-full text-xs text-slate-400 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-black file:font-bold">
+      </div>
+      <button type="submit" class="w-full gold-gradient text-black font-extrabold py-3 rounded-xl shadow-lg">تسجيل الحساب والدخول</button>
+    </form>
+
+    <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
+      <button onclick="copyPortalLink()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-xs py-2 px-3 rounded-xl text-amber-400 font-bold">نسخ رابط الموقع</button>
+    </div>
+    <p class="text-center text-[11px] text-slate-500 mt-4">by Shaaban Mohamed</p>
+  </div>
+</div>
+
+<!-- التطبيق الرئيسي -->
+<div id="mainApp" class="hidden">
+  <!-- الهيدر -->
+  <header class="bg-slate-950 border-b border-amber-500/30 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img id="headerLogo" src="" class="w-12 h-12 rounded-xl object-cover border border-amber-500 hidden">
+        <div id="defaultLogoBox" class="w-12 h-12 rounded-xl bg-black border border-amber-500 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 100 100" class="w-9 h-9">
+            <path d="M50 8 L62 24 L55 24 L55 85 L45 85 L45 24 L38 24 Z" fill="#f59e0b"/>
+            <rect x="28" y="25" width="9" height="60" fill="#f59e0b"/>
+            <rect x="63" y="25" width="9" height="60" fill="#f59e0b"/>
+            <rect x="28" y="50" width="44" height="9" fill="#f59e0b"/>
+            <ellipse cx="50" cy="56" rx="42" ry="34" fill="none" stroke="#f59e0b" stroke-width="5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="headerCompanyName" class="text-sm sm:text-base font-extrabold text-amber-400 leading-tight">محطة سامح الحديدي للخرسانة الجاهزة وحديد التسليح</h1>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 mt-0.5">
+            <span>الخبرة بتفرق - Since 1990</span>
+            <span>•</span>
+            <span id="liveClock" class="text-emerald-400 font-bold"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 no-print">
+        <button onclick="openProfileModal()" class="flex items-center gap-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl">
+          <img id="userAvatarTop" src="" class="w-7 h-7 rounded-full object-cover hidden">
+          <div class="text-right">
+            <div id="userNameTop" class="text-xs font-bold text-white"></div>
+            <div id="userRoleTop" class="text-[10px] text-amber-400"></div>
+          </div>
+        </button>
+        <button id="btnCompanySettings" onclick="openCompanyModal()" class="hidden bg-slate-800 text-amber-400 text-xs font-bold px-3 py-2 rounded-xl">إعدادات الشركة</button>
+        <button onclick="window.print()" class="bg-slate-800 text-slate-200 text-xs font-bold px-3 py-2 rounded-xl">طباعة</button>
+        <button onclick="logout()" class="bg-rose-950 text-rose-300 border border-rose-800 text-xs font-bold px-3 py-2 rounded-xl">خروج</button>
+      </div>
+    </div>
+
+    <!-- شريط التبويبات -->
+    <nav class="max-w-7xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto no-print">
+      <button onclick="switchTab('cubes')" id="nav-cubes" class="tab-btn gold-gradient text-black font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">الصب والمكعبات واللوكيشن</button>
+      <button onclick="switchTab('schedule')" id="nav-schedule" class="tab-btn bg-slate-900 text-slate-300 font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">جدول الشغل وتوزيع الفنيين</button>
+      <button onclick="switchTab('tests')" id="nav-tests" class="tab-btn bg-slate-900 text-slate-300 font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">اختبارات الوزن النوعي والحجمي والسيفات</button>
+      <button onclick="switchTab('issues')" id="nav-issues" class="tab-btn bg-slate-900 text-slate-300 font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">بلاغات ومشكلات الفنيين</button>
+      <button onclick="switchTab('admin')" id="nav-admin" class="tab-btn hidden bg-amber-950 text-amber-300 border border-amber-600 font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">لوحة التحكم والصلاحيات</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- 1. قسم الصب والمكعبات واللوكيشن -->
+    <section id="sec-cubes" class="space-y-6">
+      <div class="card-dark p-5 no-print">
+        <h2 class="text-base font-extrabold text-amber-400 mb-4">تسجيل صب موقع وأخذ مكعبات خرسانية + اللوكيشن</h2>
+        <form onsubmit="addCubeLog(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">اسم العميل / الموقع</label>
+            <input type="text" id="cubeClient" required placeholder="مثال: موقع شركة المقاولون - التجمع" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">عدد المكعبات المأخوذة</label>
+            <input type="number" id="cubeCount" required min="1" value="6" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">رتبة الخرسانة والعنصر الإنشائي</label>
+            <input type="text" id="cubeGrade" required placeholder="مثال: جهد 350 - سقف الدور الثاني" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs text-slate-300 mb-1">رابط اللوكيشن (خرائط جوجل) أو الإحداثيات</label>
+            <div class="flex gap-2">
+              <input type="text" id="cubeLocation" required placeholder="اضغط زر تحديد موقعي تلقائياً أو الصق رابط خرائط جوجل" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+              <button type="button" onclick="getGPSLocation()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0">تحديد موقعي GPS</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">علامة مميزة / رقم تليفون بالموقع</label>
+            <input type="text" id="cubeNotes" placeholder="بجوار بوابة 3 - م. أحمد 010..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div class="md:col-span-3">
+            <button type="submit" class="gold-gradient text-black font-extrabold px-6 py-2.5 rounded-xl text-sm">حفظ بيانات الصب والمكعبات واللوكيشن</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-dark p-5">
+        <h3 class="text-base font-extrabold text-white mb-4">سجل مواقع الصب والمكعبات المطلوب جلبها للمعمل</h3>
+        <div id="cubesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 2. جدول الشغل وتوزيع الفنيين -->
+    <section id="sec-schedule" class="hidden space-y-6">
+      <div id="scheduleFormBox" class="card-dark p-5 hidden no-print">
+        <h2 class="text-base font-extrabold text-amber-400 mb-4">إضافة توزيع فنيين / جدول تشغيل جديد</h2>
+        <form onsubmit="addScheduleItem(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <input type="text" id="schTechName" required placeholder="اسم الفني" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <input type="text" id="schTask" required placeholder="الموقع أو المهمة المكلف بها" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <select id="schShift" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            <option value="وردية صباحية">وردية صباحية</option>
+            <option value="وردية مسائية">وردية مسائية</option>
+            <option value="معمل المحطة">معمل المحطة</option>
+          </select>
+          <button type="submit" class="gold-gradient text-black font-extrabold rounded-xl py-2 text-sm">نشر في الجدول</button>
+        </form>
+      </div>
+
+      <div class="card-dark p-5">
+        <h3 class="text-base font-extrabold text-white mb-4">جدول الشغل وتوزيع الفنيين الحالي</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs">
+            <thead class="bg-slate-900 text-amber-400">
+              <tr>
+                <th class="p-3">الفني</th>
+                <th class="p-3">الموقع / المهمة</th>
+                <th class="p-3">الوردية</th>
+                <th class="p-3">بواسطة</th>
+                <th class="p-3">التاريخ والوقت</th>
+                <th class="p-3 no-print">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTable" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. اختبارات المعمل (الوزن النوعي والحجمي والسيفات) -->
+    <section id="sec-tests" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 no-print">
+        <!-- الوزن النوعي -->
+        <div class="card-dark p-5 space-y-3">
+          <h3 class="font-extrabold text-amber-400 text-sm">1. اختبار الوزن النوعي والامتصاص</h3>
+          <input type="text" id="sgMat" placeholder="نوع المادة (رمل / سن 1 / سن 2)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <input type="number" step="0.1" id="sgDry" placeholder="الوزن الجاف بالفرن (A) جم" oninput="calcSG()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <input type="number" step="0.1" id="sgSSD" placeholder="الوزن مشبع جاف السطح (B) جم" oninput="calcSG()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <input type="number" step="0.1" id="sgWater" placeholder="الوزن مغمور في الماء (C) جم" oninput="calcSG()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <div id="sgResult" class="bg-slate-900 p-3 rounded-xl text-xs text-emerald-400 font-bold">النتائج ستظهر تلقائياً...</div>
+          <button onclick="saveTest('الوزن النوعي', document.getElementById('sgMat').value, document.getElementById('sgResult').innerText)" class="w-full gold-gradient text-black font-bold py-2 rounded-xl text-xs">اعتماد وحفظ النتيجة</button>
+        </div>
+
+        <!-- الوزن الحجمي -->
+        <div class="card-dark p-5 space-y-3">
+          <h3 class="font-extrabold text-amber-400 text-sm">2. اختبار الوزن الحجمي (Bulk Density)</h3>
+          <input type="text" id="bdMat" placeholder="نوع المادة (رمل / سن)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <input type="number" step="0.01" id="bdEmpty" placeholder="وزن الوعاء فارغ (كجم)" oninput="calcBD()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <input type="number" step="0.01" id="bdFull" placeholder="وزن الوعاء + الركام (كجم)" oninput="calcBD()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <input type="number" step="0.001" id="bdVol" placeholder="حجم الوعاء (متر مكعب) مثال: 0.015" oninput="calcBD()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <div id="bdResult" class="bg-slate-900 p-3 rounded-xl text-xs text-emerald-400 font-bold">النتائج ستظهر تلقائياً...</div>
+          <button onclick="saveTest('الوزن الحجمي', document.getElementById('bdMat').value, document.getElementById('bdResult').innerText)" class="w-full gold-gradient text-black font-bold py-2 rounded-xl text-xs">اعتماد وحفظ النتيجة</button>
+        </div>
+
+        <!-- التدرج الحبيبي (السيفات) -->
+        <div class="card-dark p-5 space-y-3">
+          <h3 class="font-extrabold text-amber-400 text-sm">3. التدرج الحبيبي (Sieve Analysis)</h3>
+          <input type="text" id="svMat" placeholder="العينة (رمل طبيعي / سن 1 / سن 2)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <textarea id="svNotes" rows="4" placeholder="أدخل نسب المار من المناخل أو معامل النعومة (FM)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></textarea>
+          <button onclick="saveTest('التدرج الحبيبي (السيفات)', document.getElementById('svMat').value, document.getElementById('svNotes').value)" class="w-full gold-gradient text-black font-bold py-2 rounded-xl text-xs">اعتماد وحفظ السيفات</button>
+        </div>
+      </div>
+
+      <div class="card-dark p-5">
+        <h3 class="text-base font-extrabold text-white mb-4">سجل الاختبارات المعملية المعتمدة</h3>
+        <div id="testsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 4. بلاغات ومشكلات الفنيين -->
+    <section id="sec-issues" class="hidden space-y-6">
+      <div class="card-dark p-5 no-print">
+        <h2 class="text-base font-extrabold text-amber-400 mb-3">تسجيل مشكلة فنية أو ملاحظة تشغيل (مربوطة بالجميع)</h2>
+        <form onsubmit="addIssue(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input type="text" id="issLocation" required placeholder="الموقع / الخلاطة / السيارة" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <select id="issPriority" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            <option value="عاجل جداً">عاجل جداً</option>
+            <option value="متوسط">متوسط</option>
+            <option value="ملاحظة عامة">ملاحظة عامة</option>
+          </select>
+          <input type="text" id="issDesc" required placeholder="وصف المشكلة (هبوط، رطوبة رمل، تأخير...)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          <button type="submit" class="md:col-span-3 gold-gradient text-black font-extrabold py-2.5 rounded-xl text-sm">إرسال البلاغ الفوري للفريق</button>
+        </form>
+      </div>
+
+      <div class="card-dark p-5">
+        <h3 class="text-base font-extrabold text-white mb-4">سجل البلاغات والمتابعة الفورية</h3>
+        <div id="issuesList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. لوحة تحكم مؤسس النظام (شعبان محمد جابر) -->
+    <section id="sec-admin" class="hidden space-y-6">
+      <div class="card-dark p-5 border-amber-500/40">
+        <h2 class="text-base font-extrabold text-amber-400 mb-2">لوحة تحكم مدير النظام الشاملة (شعبان محمد جابر)</h2>
+        <p class="text-xs text-slate-400 mb-4">لديك كامل الصلاحية لتعديل أو حذف أي بيانات أو حسابات أو إعادة تعيين كلمات المرور.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs">
+            <thead class="bg-slate-900 text-amber-400">
+              <tr>
+                <th class="p-3">العضو</th>
+                <th class="p-3">المسمى الوظيفي</th>
+                <th class="p-3">رقم الهاتف</th>
+                <th class="p-3">كلمة المرور</th>
+                <th class="p-3">تحكم</th>
+              </tr>
+            </thead>
+            <tbody id="usersAdminTable" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="fixed bottom-0 inset-x-0 bg-slate-950/95 border-t border-slate-800 py-2 px-4 text-center text-xs text-slate-400">
+    <span class="font-bold text-amber-400">محطة سامح الحديدي للخرسانة الجاهزة وحديد التسليح</span> — <span class="text-white font-semibold">by Shaaban Mohamed</span>
+  </footer>
+</div>
+
+<!-- نافذة الملف الشخصي -->
+<div id="profileModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+  <div class="card-dark w-full max-w-md p-6 space-y-4">
+    <h3 class="text-base font-extrabold text-amber-400">تعديل الملف الشخصي</h3>
+    <input type="text" id="editProfName" placeholder="الاسم" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+    <input type="tel" id="editProfPhone" placeholder="رقم الهاتف" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+    <input type="password" id="editProfPass" placeholder="كلمة مرور جديدة (اتركها فارغة إذا لم ترد التغيير)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+    <input type="file" id="editProfPhoto" accept="image/*" class="w-full text-xs text-slate-400">
+    <div class="flex gap-2">
+      <button onclick="saveProfile()" class="flex-1 gold-gradient text-black font-bold py-2 rounded-xl text-xs">حفظ التعديلات</button>
+      <button onclick="closeModals()" class="bg-slate-800 text-white px-4 py-2 rounded-xl text-xs">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة إعدادات الشركة -->
+<div id="companyModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+  <div class="card-dark w-full max-w-md p-6 space-y-4">
+    <h3 class="text-base font-extrabold text-amber-400">إعدادات واسم وشعار الشركة</h3>
+    <input type="text" id="editCompName" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+    <label class="block text-xs text-slate-300">رفع شعار (لوجو) الشركة من الجهاز:</label>
+    <input type="file" id="editCompLogo" accept="image/*" class="w-full text-xs text-slate-400">
+    <div class="flex gap-2">
+      <button onclick="saveCompanySettings()" class="flex-1 gold-gradient text-black font-bold py-2 rounded-xl text-xs">حفظ الهوية</button>
+      <button onclick="closeModals()" class="bg-slate-800 text-white px-4 py-2 rounded-xl text-xs">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB_KEY = 'sameh_elhadidy_qc_db_v1';
+let db = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || {
+  companyName: 'محطة سامح الحديدي للخرسانة الجاهزة وحديد التسليح',
+  companyLogo: '',
+  users: [],
+  cubes: [],
+  schedule: [],
+  tests: [],
+  issues: []
+};
+let currentUser = JSON.parse(localStorage.getItem('sameh_qc_session') || 'null');
+
+function saveDB() {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+  renderAll();
+}
+
+function isSuperAdmin(user) {
+  if (!user) return false;
+  const n = user.name.trim();
+  return n.includes('شعبان محمد جابر') || n === 'شعبان محمد';
+}
+
+function canManageSchedule(user) {
+  if (!user) return false;
+  if (isSuperAdmin(user)) return true;
+  return ['مدير الجودة', 'مهندس جودة', 'مشرف جودة'].includes(user.role);
+}
+
+// الساعة الحية
+setInterval(() => {
+  const now = new Date();
+  const str = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }) + ' | ' + now.toLocaleTimeString('ar-EG');
+  const el = document.getElementById('liveClock');
+  if (el) el.innerText = str;
+}, 1000);
+
+function switchAuthMode(mode) {
+  document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
+  document.getElementById('registerForm').classList.toggle('hidden', mode !== 'register');
+  document.getElementById('tabLogin').className = mode === 'login' ? 'py-2 rounded-lg font-bold text-sm gold-gradient text-black' : 'py-2 rounded-lg font-bold text-sm text-slate-300';
+  document.getElementById('tabRegister').className = mode === 'register' ? 'py-2 rounded-lg font-bold text-sm gold-gradient text-black' : 'py-2 rounded-lg font-bold text-sm text-slate-300';
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve) => {
+    if (!file) return resolve('');
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  const role = document.getElementById('regRole').value;
+  const name = document.getElementById('regName').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const photoFile = document.getElementById('regPhoto').files[0];
+  const photo = await fileToBase64(photoFile);
+
+  const existing = db.users.find(u => u.name === name && u.role === role);
+  if (existing) {
+    alert('هذا الاسم مسجل بالفعل بنفس المسمى الوظيفي، يمكنك تسجيل الدخول مباشرة.');
+    switchAuthMode('login');
+    return;
+  }
+
+  const newUser = { id: Date.now(), name, role, phone, pass, photo };
+  db.users.push(newUser);
+  saveDB();
+  currentUser = newUser;
+  localStorage.setItem('sameh_qc_session', JSON.stringify(newUser));
+  initApp();
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const role = document.getElementById('loginRole').value;
+  const name = document.getElementById('loginName').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const remember = document.getElementById('rememberMe').checked;
+
+  let user = db.users.find(u => u.name === name && u.role === role);
+  if (!user) {
+    if (confirm('هذا الاسم غير مسجل بعد. هل تريد إنشاء حساب جديد بهذه البيانات فوراً؟')) {
+      user = { id: Date.now(), name, role, phone: '', pass, photo: '' };
+      db.users.push(user);
+      saveDB();
+    } else return;
+  } else if (user.pass !== pass) {
+    alert('كلمة المرور غير صحيحة!');
+    return;
+  }
+
+  currentUser = user;
+  if (remember) localStorage.setItem('sameh_qc_session', JSON.stringify(user));
+  initApp();
+}
+
+function logout() {
+  localStorage.removeItem('sameh_qc_session');
+  currentUser = null;
+  location.reload();
+}
+
+function initApp() {
+  if (!currentUser) return;
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('mainApp').classList.remove('hidden');
+
+  document.getElementById('userNameTop').innerText = currentUser.name;
+  document.getElementById('userRoleTop').innerText = isSuperAdmin(currentUser) ? `${currentUser.role} (مدير النظام)` : currentUser.role;
+  if (currentUser.photo) {
+    const img = document.getElementById('userAvatarTop');
+    img.src = currentUser.photo;
+    img.classList.remove('hidden');
+  }
+
+  if (isSuperAdmin(currentUser)) {
+    document.getElementById('nav-admin').classList.remove('hidden');
+    document.getElementById('btnCompanySettings').classList.remove('hidden');
+  }
+  if (canManageSchedule(currentUser)) {
+    document.getElementById('scheduleFormBox').classList.remove('hidden');
+  }
+  renderAll();
+}
+
+function switchTab(tab) {
+  ['cubes', 'schedule', 'tests', 'issues', 'admin'].forEach(t => {
+    document.getElementById('sec-' + t).classList.toggle('hidden', t !== tab);
+    const btn = document.getElementById('nav-' + t);
+    if (btn) btn.className = t === tab ? 'tab-btn gold-gradient text-black font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap' : 'tab-btn bg-slate-900 text-slate-300 font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap';
+  });
+}
+
+// GPS
+function getGPSLocation() {
+  if (!navigator.geolocation) return alert('المتصفح لا يدعم تحديد الموقع GPS');
+  navigator.geolocation.getCurrentPosition(pos => {
+    const url = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+    document.getElementById('cubeLocation').value = url;
+  }, () => alert('يرجى تفعيل صلاحية الموقع (Location) في الهاتف أو لصق رابط خرائط جوجل يدوياً.'));
+}
+
+function addCubeLog(e) {
+  e.preventDefault();
+  let loc = document.getElementById('cubeLocation').value.trim();
+  if (!loc.startsWith('http')) loc = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc);
+  db.cubes.unshift({
+    id: Date.now(),
+    client: document.getElementById('cubeClient').value,
+    count: document.getElementById('cubeCount').value,
+    grade: document.getElementById('cubeGrade').value,
+    location: loc,
+    notes: document.getElementById('cubeNotes').value,
+    tech: currentUser.name,
+    time: new Date().toLocaleString('ar-EG'),
+    collected: false,
+    collectedBy: ''
+  });
+  e.target.reset();
+  saveDB();
+}
+
+function markCubeCollected(id) {
+  const item = db.cubes.find(c => c.id === id);
+  if (item) {
+    item.collected = true;
+    item.collectedBy = `${currentUser.name} (${new Date().toLocaleTimeString('ar-EG')})`;
+    saveDB();
+  }
+}
+
+function addScheduleItem(e) {
+  e.preventDefault();
+  db.schedule.unshift({
+    id: Date.now(),
+    tech: document.getElementById('schTechName').value,
+    task: document.getElementById('schTask').value,
+    shift: document.getElementById('schShift').value,
+    by: currentUser.name,
+    time: new Date().toLocaleString('ar-EG')
+  });
+  e.target.reset();
+  saveDB();
+}
+
+function calcSG() {
+  const A = parseFloat(document.getElementById('sgDry').value);
+  const B = parseFloat(document.getElementById('sgSSD').value);
+  const C = parseFloat(document.getElementById('sgWater').value);
+  if (A && B && C && (B - C) !== 0) {
+    const sgBulk = (A / (B - C)).toFixed(3);
+    const sgSSD = (B / (B - C)).toFixed(3);
+    const abs = (((B - A) / A) * 100).toFixed(2);
+    document.getElementById('sgResult').innerText = `الوزن النوعي الجاف: ${sgBulk} | SSD: ${sgSSD} | الامتصاص: ${abs}%`;
+  }
+}
+
+function calcBD() {
+  const E = parseFloat(document.getElementById('bdEmpty').value);
+  const F = parseFloat(document.getElementById('bdFull').value);
+  const V = parseFloat(document.getElementById('bdVol').value);
+  if (E && F && V) {
+    const bd = ((F - E) / V).toFixed(1);
+    document.getElementById('bdResult').innerText = `الوزن الحجمي: ${bd} كجم/م³`;
+  }
+}
+
+function saveTest(type, mat, res) {
+  if (!mat) return alert('يرجى إدخال نوع المادة');
+  db.tests.unshift({
+    id: Date.now(),
+    type, mat, res,
+    by: `${currentUser.name} (${currentUser.role})`,
+    time: new Date().toLocaleString('ar-EG')
+  });
+  saveDB();
+  alert('تم اعتماد وحفظ الاختبار في السجل');
+}
+
+function addIssue(e) {
+  e.preventDefault();
+  db.issues.unshift({
+    id: Date.now(),
+    location: document.getElementById('issLocation').value,
+    priority: document.getElementById('issPriority').value,
+    desc: document.getElementById('issDesc').value,
+    by: currentUser.name,
+    time: new Date().toLocaleString('ar-EG'),
+    status: 'مفتوح'
+  });
+  e.target.reset();
+  saveDB();
+}
+
+function deleteItem(collection, id) {
+  if (!confirm('تأكيد الحذف؟')) return;
+  db[collection] = db[collection].filter(x => x.id !== id);
+  saveDB();
+}
+
+function renderAll() {
+  document.getElementById('headerCompanyName').innerText = db.companyName;
+  if (db.companyLogo) {
+    const img = document.getElementById('headerLogo');
+    img.src = db.companyLogo;
+    img.classList.remove('hidden');
+    document.getElementById('defaultLogoBox').classList.add('hidden');
+  }
+
+  const admin = isSuperAdmin(currentUser);
+
+  // المكعبات
+  document.getElementById('cubesList').innerHTML = db.cubes.map(c => `
+    <div class="bg-slate-900 border ${c.collected ? 'border-emerald-700/50' : 'border-amber-500/40'} p-4 rounded-xl space-y-2">
+      <div class="flex justify-between items-start">
+        <div>
+          <h4 class="font-extrabold text-amber-400 text-sm">${c.client}</h4>
+          <p class="text-xs text-slate-300">${c.grade} • <span class="text-white font-bold">${c.count} مكعبات</span></p>
+        </div>
+        <span class="text-[10px] px-2 py-1 rounded-lg ${c.collected ? 'bg-emerald-950 text-emerald-400' : 'bg-amber-950 text-amber-300'}">${c.collected ? 'تم الجلب للمعمل' : 'بانتظار الجلب'}</span>
+      </div>
+      <p class="text-[11px] text-slate-400">الفني: ${c.tech} | ${c.time}</p>
+      ${c.notes ? `<p class="text-xs text-slate-300">ملاحظة: ${c.notes}</p>` : ''}
+      ${c.collectedBy ? `<p class="text-[11px] text-emerald-400">استلام المعمل: ${c.collectedBy}</p>` : ''}
+      <div class="flex flex-wrap gap-2 pt-2 no-print">
+        <a href="${c.location}" target="_blank" class="bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">فتح اللوكيشن على الخريطة</a>
+        ${!c.collected ? `<button onclick="markCubeCollected(${c.id})" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">تأكيد جلب المكعبات</button>` : ''}
+        ${admin ? `<button onclick="deleteItem('cubes', ${c.id})" class="bg-rose-900 text-rose-200 text-xs px-2.5 py-1.5 rounded-lg">حذف</button>` : ''}
+      </div>
+    </div>
+  `).join('') || '<p class="text-xs text-slate-500">لا توجد مواقع صب مسجلة بعد.</p>';
+
+  // جدول الشغل
+  document.getElementById('scheduleTable').innerHTML = db.schedule.map(s => `
+    <tr>
+      <td class="p-3 font-bold text-white">${s.tech}</td>
+      <td class="p-3 text-slate-300">${s.task}</td>
+      <td class="p-3 text-amber-400">${s.shift}</td>
+      <td class="p-3 text-slate-400">${s.by}</td>
+      <td class="p-3 text-slate-400">${s.time}</td>
+      <td class="p-3 no-print">${(admin || canManageSchedule(currentUser)) ? `<button onclick="deleteItem('schedule', ${s.id})" class="text-rose-400 font-bold">حذف</button>` : '-'}</td>
+    </tr>
+  `).join('');
+
+  // الاختبارات
+  document.getElementById('testsList').innerHTML = db.tests.map(t => `
+    <div class="bg-slate-900 p-3 rounded-xl flex justify-between items-center gap-3">
+      <div>
+        <div class="text-xs font-bold text-amber-400">${t.type} — ${t.mat}</div>
+        <div class="text-xs text-white mt-1">${t.res}</div>
+        <div class="text-[10px] text-slate-400 mt-1">بواسطة: ${t.by} | ${t.time}</div>
+      </div>
+      ${admin ? `<button onclick="deleteItem('tests', ${t.id})" class="bg-rose-900 text-rose-200 text-xs px-3 py-1 rounded-lg no-print">حذف</button>` : ''}
+    </div>
+  `).join('') || '<p class="text-xs text-slate-500">لا توجد اختبارات مسجلة بعد.</p>';
+
+  // البلاغات
+  document.getElementById('issuesList').innerHTML = db.issues.map(i => `
+    <div class="bg-slate-900 p-3 rounded-xl flex justify-between items-center gap-3">
+      <div>
+        <span class="text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded">${i.priority}</span>
+        <span class="text-xs font-bold text-white mr-2">${i.location}</span>
+        <p class="text-xs text-slate-300 mt-1">${i.desc}</p>
+        <p class="text-[10px] text-slate-400 mt-1">المُبلّغ: ${i.by} | ${i.time}</p>
+      </div>
+      ${admin ? `<button onclick="deleteItem('issues', ${i.id})" class="bg-rose-900 text-rose-200 text-xs px-3 py-1 rounded-lg no-print">حذف</button>` : ''}
+    </div>
+  `).join('') || '<p class="text-xs text-slate-500">لا توجد بلاغات مسجلة.</p>';
+
+  // جدول الإدارة
+  if (admin) {
+    document.getElementById('usersAdminTable').innerHTML = db.users.map(u => `
+      <tr>
+        <td class="p-3 font-bold text-white">${u.name}</td>
+        <td class="p-3 text-amber-400">${u.role}</td>
+        <td class="p-3 text-slate-300">${u.phone || '-'}</td>
+        <td class="p-3 text-emerald-400 font-mono">${u.pass}</td>
+        <td class="p-3"><button onclick="deleteItem('users', ${u.id})" class="text-rose-400 font-bold">حذف الحساب</button></td>
+      </tr>
+    `).join('');
+  }
+}
+
+function openProfileModal() {
+  document.getElementById('editProfName').value = currentUser.name;
+  document.getElementById('editProfPhone').value = currentUser.phone || '';
+  document.getElementById('profileModal').classList.replace('hidden', 'flex');
+}
+
+async function saveProfile() {
+  const u = db.users.find(x => x.id === currentUser.id);
+  if (u) {
+    u.name = document.getElementById('editProfName').value.trim() || u.name;
+    u.phone = document.getElementById('editProfPhone').value.trim();
+    const newP = document.getElementById('editProfPass').value;
+    if (newP) u.pass = newP;
+    const f = document.getElementById('editProfPhoto').files[0];
+    if (f) u.photo = await fileToBase64(f);
+    currentUser = u;
+    localStorage.setItem('sameh_qc_session', JSON.stringify(u));
+    saveDB();
+    initApp();
+  }
+  closeModals();
+}
+
+function openCompanyModal() {
+  document.getElementById('editCompName').value = db.companyName;
+  document.getElementById('companyModal').classList.replace('hidden', 'flex');
+}
+
+async function saveCompanySettings() {
+  db.companyName = document.getElementById('editCompName').value.trim() || db.companyName;
+  const f = document.getElementById('editCompLogo').files[0];
+  if (f) db.companyLogo = await fileToBase64(f);
+  saveDB();
+  closeModals();
+}
+
+function closeModals() {
+  document.getElementById('profileModal').classList.replace('flex', 'hidden');
+  document.getElementById('companyModal').classList.replace('flex', 'hidden');
+}
+
+function copyPortalLink() {
+  navigator.clipboard?.writeText(window.location.href);
+  alert('تم نسخ رابط الصفحة. لفتحه كرابط دائم على جوجل كروم وإرساله للفريق، ارفع ملف index.html مجاناً على موقع tiiny.host أو app.netlify.com/drop.');
+}
+
+if (currentUser) initApp();
+</script>
+</body>
+</html>
