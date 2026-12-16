@@ -172,7 +172,6 @@
         </div>
 
         <form onsubmit="addCubeLog(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <!-- بيانات العميل والموقع -->
           <div class="md:col-span-2">
             <label class="block text-xs text-slate-300 mb-1">اسم العميل / الموقع *</label>
             <input type="text" id="cubeClient" required placeholder="مثال: موقع شركة المقاولون - التجمع الخامس" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
@@ -186,7 +185,6 @@
             <input type="number" step="0.5" id="cubeQty" placeholder="مثال: 45" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
           </div>
 
-          <!-- بيانات الخرسانة الواصلة والمكعبات -->
           <div>
             <label class="block text-xs text-amber-300 font-bold mb-1">الخرسانة جاية بـ Slump كام (سم) *</label>
             <input type="number" step="0.5" id="cubeSlump" required placeholder="مثال: 16" class="w-full bg-slate-900 border border-amber-500/50 rounded-xl px-3 py-2 text-white">
@@ -204,7 +202,6 @@
             <input type="text" id="cubeAdmixture" placeholder="مثال: 2 لتر ملدن / بدون" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
           </div>
 
-          <!-- بيانات البون والخلاطة والمحطة -->
           <div>
             <label class="block text-xs text-slate-300 mb-1">رقم البون / الإيصال *</label>
             <input type="text" id="cubeTicket" required placeholder="مثال: 4582" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
@@ -221,7 +218,6 @@
             </div>
           </div>
 
-          <!-- ملاحظات الموقع -->
           <div class="md:col-span-4">
             <label class="block text-xs text-slate-300 mb-1">ملاحظات الفني بالموقع / علامة مميزة / رقم مهندس الموقع</label>
             <input type="text" id="cubeNotes" placeholder="اكتب أي تفاصيل إضافية (حالة الصب، انتظار، رقم مهندس الموقع 010...)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
@@ -317,7 +313,7 @@
 
     <!-- 3. اختبارات المعمل (الوزن النوعي والحجمي والسيفات) -->
     <section id="sec-tests" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 no-print">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 no-print">
         <!-- الوزن النوعي -->
         <div class="card-dark p-5 space-y-3">
           <h3 class="font-extrabold text-amber-400 text-sm">1. اختبار الوزن النوعي والامتصاص</h3>
@@ -326,7 +322,7 @@
           <input type="number" step="0.1" id="sgSSD" placeholder="الوزن مشبع جاف السطح (B) جم" oninput="calcSG()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
           <input type="number" step="0.1" id="sgWater" placeholder="الوزن مغمور في الماء (C) جم" oninput="calcSG()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
           <div id="sgResult" class="bg-slate-900 p-3 rounded-xl text-xs text-emerald-400 font-bold">النتائج ستظهر تلقائياً...</div>
-          <button onclick="saveTest('الوزن النوعي', document.getElementById('sgMat').value, document.getElementById('sgResult').innerText)" class="w-full gold-gradient text-black font-bold py-2 rounded-xl text-xs">اعتماد وحفظ النتيجة</button>
+          <button onclick="saveTest('الوزن النوعي', document.getElementById('sgMat').value, document.getElementById('sgResult').innerText)" class="w-full gold-gradient text-black font-bold py-2.5 rounded-xl text-xs">اعتماد وحفظ النتيجة</button>
         </div>
 
         <!-- الوزن الحجمي -->
@@ -337,15 +333,67 @@
           <input type="number" step="0.01" id="bdFull" placeholder="وزن الوعاء + الركام (كجم)" oninput="calcBD()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
           <input type="number" step="0.001" id="bdVol" placeholder="حجم الوعاء (متر مكعب) مثال: 0.015" oninput="calcBD()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
           <div id="bdResult" class="bg-slate-900 p-3 rounded-xl text-xs text-emerald-400 font-bold">النتائج ستظهر تلقائياً...</div>
-          <button onclick="saveTest('الوزن الحجمي', document.getElementById('bdMat').value, document.getElementById('bdResult').innerText)" class="w-full gold-gradient text-black font-bold py-2 rounded-xl text-xs">اعتماد وحفظ النتيجة</button>
+          <button onclick="saveTest('الوزن الحجمي', document.getElementById('bdMat').value, document.getElementById('bdResult').innerText)" class="w-full gold-gradient text-black font-bold py-2.5 rounded-xl text-xs">اعتماد وحفظ النتيجة</button>
+        </div>
+      </div>
+
+      <!-- 3. حاسبة التدرج الحبيبي (السيفات) التلقائية -->
+      <div class="card-dark p-5 space-y-4 border-amber-500/30 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-amber-400 text-base">3. اختبار التدرج الحبيبي (السيفات) — أدخل الوزن المحجوز فقط</h3>
+            <p class="text-xs text-slate-400">اختر نوع العينة وأدخل الوزن المحجوز (بالجرام) على كل منخل، وسيحسب النظام التراكمي ونسب المحجوز والمار ومعامل النعومة (FM) تلقائياً</p>
+          </div>
+          <button type="button" onclick="resetSieveInputs()" class="bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 px-3 py-1.5 rounded-xl font-bold">تصفير الأوزان</button>
         </div>
 
-        <!-- التدرج الحبيبي (السيفات) -->
-        <div class="card-dark p-5 space-y-3">
-          <h3 class="font-extrabold text-amber-400 text-sm">3. التدرج الحبيبي (Sieve Analysis)</h3>
-          <input type="text" id="svMat" placeholder="العينة (رمل طبيعي / سن 1 / سن 2)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
-          <textarea id="svNotes" rows="4" placeholder="أدخل نسب المار من المناخل أو معامل النعومة (FM)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></textarea>
-          <button onclick="saveTest('التدرج الحبيبي (السيفات)', document.getElementById('svMat').value, document.getElementById('svNotes').value)" class="w-full gold-gradient text-black font-bold py-2 rounded-xl text-xs">اعتماد وحفظ السيفات</button>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">نوع العينة / مجموعه المناخل</label>
+            <select id="svType" onchange="renderSieveRows()" class="w-full bg-slate-900 border border-amber-500/50 rounded-xl px-3 py-2 text-white font-bold">
+              <option value="sand">رمل طبيعي (مناخل الرمل القياسية)</option>
+              <option value="agg1">سن 1 / ركام صغير (5 - 20 مم)</option>
+              <option value="agg2">سن 2 / ركام كبير (10 - 37.5 مم)</option>
+              <option value="all">طقم المناخل الكامل (من 37.5 مم حتى 0.15 مم)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">اسم المورد / التشوين / رقم العينة</label>
+            <input type="text" id="svSource" placeholder="مثال: رمل تشوين 2 - محجر العاشر" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">الوزن الكلي للعينة قبل النخل (جم) - اختياري</label>
+            <input type="number" step="0.1" id="svInitialWeight" oninput="calcSieve()" placeholder="اتركه فارغاً ليحسب من مجموع الأوزان" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-right text-xs">
+            <thead class="bg-slate-900 text-amber-400">
+              <tr>
+                <th class="p-2.5">مقاس المنخل</th>
+                <th class="p-2.5 w-32">الوزن المحجوز (جم)</th>
+                <th class="p-2.5">المحجوز التراكمي (جم)</th>
+                <th class="p-2.5">% المحجوز التراكمي</th>
+                <th class="p-2.5 text-emerald-400">% المار (Passing)</th>
+              </tr>
+            </thead>
+            <tbody id="sieveTableBody" class="divide-y divide-slate-800 bg-slate-950/60"></tbody>
+            <tfoot class="bg-slate-900 font-bold text-slate-200">
+              <tr>
+                <td class="p-2.5 text-amber-400">الوعاء السفلي (Pan)</td>
+                <td class="p-2.5"><input type="number" step="0.1" min="0" id="sievePan" oninput="calcSieve()" placeholder="0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white text-center"></td>
+                <td id="svTotalWeightCell" class="p-2.5 text-white">المجموع: 0 جم</td>
+                <td id="svLossCell" class="p-2.5 text-slate-400">-</td>
+                <td class="p-2.5 text-emerald-400">0%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div id="svSummaryBox" class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3">
+          <div id="svSummaryText" class="text-xs font-bold text-emerald-400">أدخل الأوزان المحجوزة على المناخل وستظهر كل النسب ومعامل النعومة تلقائياً...</div>
+          <button type="button" onclick="saveSieveTest()" class="gold-gradient text-black font-extrabold px-5 py-2.5 rounded-xl text-xs shadow">اعتماد وحفظ التدرج الحبيبي</button>
         </div>
       </div>
 
@@ -605,6 +653,7 @@ function initApp() {
   if (canManageSchedule(currentUser)) {
     document.getElementById('scheduleFormBox').classList.remove('hidden');
   }
+  renderSieveRows();
   renderAll();
 }
 
@@ -723,6 +772,146 @@ function calcBD() {
     const bd = ((F - E) / V).toFixed(1);
     document.getElementById('bdResult').innerText = `الوزن الحجمي: ${bd} كجم/م³`;
   }
+}
+
+// التدرج الحبيبي (السيفات) التلقائي
+const SIEVE_SETS = {
+  sand: {
+    label: 'رمل طبيعي',
+    sieves: [
+      { id: '9.5', name: '9.5 مم (3/8 بوصة)', fm: false },
+      { id: '4.75', name: '4.75 مم (منخل رقم 4)', fm: true },
+      { id: '2.36', name: '2.36 مم (منخل رقم 8)', fm: true },
+      { id: '1.18', name: '1.18 مم (منخل رقم 16)', fm: true },
+      { id: '0.60', name: '0.60 مم (منخل رقم 30)', fm: true },
+      { id: '0.30', name: '0.30 مم (منخل رقم 50)', fm: true },
+      { id: '0.15', name: '0.15 مم (منخل رقم 100)', fm: true }
+    ]
+  },
+  agg1: {
+    label: 'سن 1 / ركام صغير',
+    sieves: [
+      { id: '25', name: '25 مم (1 بوصة)', fm: false },
+      { id: '19', name: '19 مم (3/4 بوصة)', fm: false },
+      { id: '12.5', name: '12.5 مم (1/2 بوصة)', fm: false },
+      { id: '9.5', name: '9.5 مم (3/8 بوصة)', fm: false },
+      { id: '4.75', name: '4.75 مم (منخل رقم 4)', fm: false },
+      { id: '2.36', name: '2.36 مم (منخل رقم 8)', fm: false }
+    ]
+  },
+  agg2: {
+    label: 'سن 2 / ركام كبير',
+    sieves: [
+      { id: '37.5', name: '37.5 مم (1.5 بوصة)', fm: false },
+      { id: '25', name: '25 مم (1 بوصة)', fm: false },
+      { id: '19', name: '19 مم (3/4 بوصة)', fm: false },
+      { id: '12.5', name: '12.5 مم (1/2 بوصة)', fm: false },
+      { id: '9.5', name: '9.5 مم (3/8 بوصة)', fm: false },
+      { id: '4.75', name: '4.75 مم (منخل رقم 4)', fm: false }
+    ]
+  },
+  all: {
+    label: 'عينة شاملة (جميع المناخل)',
+    sieves: [
+      { id: '37.5', name: '37.5 مم (1.5 بوصة)', fm: false },
+      { id: '25', name: '25 مم (1 بوصة)', fm: false },
+      { id: '19', name: '19 مم (3/4 بوصة)', fm: false },
+      { id: '12.5', name: '12.5 مم (1/2 بوصة)', fm: false },
+      { id: '9.5', name: '9.5 مم (3/8 بوصة)', fm: false },
+      { id: '4.75', name: '4.75 مم (منخل رقم 4)', fm: true },
+      { id: '2.36', name: '2.36 مم (منخل رقم 8)', fm: true },
+      { id: '1.18', name: '1.18 مم (منخل رقم 16)', fm: true },
+      { id: '0.60', name: '0.60 مم (منخل رقم 30)', fm: true },
+      { id: '0.30', name: '0.30 مم (منخل رقم 50)', fm: true },
+      { id: '0.15', name: '0.15 مم (منخل رقم 100)', fm: true }
+    ]
+  }
+};
+
+let lastSieveComputed = null;
+
+function renderSieveRows() {
+  const type = document.getElementById('svType').value;
+  const set = SIEVE_SETS[type];
+  const tbody = document.getElementById('sieveTableBody');
+  tbody.innerHTML = set.sieves.map((s, idx) => `
+    <tr>
+      <td class="p-2.5 font-bold text-white">${s.name}</td>
+      <td class="p-2.5">
+        <input type="number" step="0.1" min="0" id="sv_in_${idx}" oninput="calcSieve()" placeholder="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white text-center font-bold">
+      </td>
+      <td id="sv_cum_w_${idx}" class="p-2.5 text-slate-300">0.0</td>
+      <td id="sv_cum_p_${idx}" class="p-2.5 text-amber-300 font-bold">0.0%</td>
+      <td id="sv_pass_${idx}" class="p-2.5 text-emerald-400 font-extrabold">100.0%</td>
+    </tr>
+  `).join('');
+  document.getElementById('sievePan').value = '';
+  calcSieve();
+}
+
+function resetSieveInputs() {
+  renderSieveRows();
+  document.getElementById('svInitialWeight').value = '';
+}
+
+function calcSieve() {
+  const type = document.getElementById('svType').value;
+  const set = SIEVE_SETS[type];
+  const weights = set.sieves.map((_, idx) => parseFloat(document.getElementById(`sv_in_${idx}`)?.value) || 0);
+  const pan = parseFloat(document.getElementById('sievePan')?.value) || 0;
+  const sumWeights = weights.reduce((a, b) => a + b, 0) + pan;
+  const initialW = parseFloat(document.getElementById('svInitialWeight')?.value) || 0;
+  const totalBase = initialW > 0 ? initialW : sumWeights;
+
+  document.getElementById('svTotalWeightCell').innerText = `المجموع: ${sumWeights.toFixed(1)} جم`;
+
+  if (initialW > 0 && sumWeights > 0) {
+    const diffPct = (((initialW - sumWeights) / initialW) * 100).toFixed(2);
+    document.getElementById('svLossCell').innerText = `الفاقد: ${diffPct}%`;
+  } else {
+    document.getElementById('svLossCell').innerText = '-';
+  }
+
+  if (totalBase <= 0) {
+    set.sieves.forEach((_, idx) => {
+      document.getElementById(`sv_cum_w_${idx}`).innerText = '0.0';
+      document.getElementById(`sv_cum_p_${idx}`).innerText = '0.0%';
+      document.getElementById(`sv_pass_${idx}`).innerText = '100.0%';
+    });
+    document.getElementById('svSummaryText').innerText = 'أدخل الأوزان المحجوزة على المناخل وستظهر كل النسب ومعامل النعومة تلقائياً...';
+    lastSieveComputed = null;
+    return;
+  }
+
+  let cumW = 0;
+  let fmSum = 0;
+  const rowsSummary = [];
+
+  set.sieves.forEach((s, idx) => {
+    cumW += weights[idx];
+    const cumPct = (cumW / totalBase) * 100;
+    const passPct = Math.max(0, 100 - cumPct);
+    document.getElementById(`sv_cum_w_${idx}`).innerText = cumW.toFixed(1);
+    document.getElementById(`sv_cum_p_${idx}`).innerText = cumPct.toFixed(1) + '%';
+    document.getElementById(`sv_pass_${idx}`).innerText = passPct.toFixed(1) + '%';
+    if (s.fm) fmSum += cumPct;
+    rowsSummary.push(`${s.id}مم: مار ${passPct.toFixed(1)}%`);
+  });
+
+  const fmText = type === 'sand' ? ` | معامل النعومة (FM): ${(fmSum / 100).toFixed(2)}` : '';
+  const summaryLine = `الوزن الكلي: ${sumWeights.toFixed(1)} جم${fmText} | ${rowsSummary.join(' • ')}`;
+  document.getElementById('svSummaryText').innerText = summaryLine;
+  lastSieveComputed = {
+    label: set.label,
+    source: document.getElementById('svSource').value.trim(),
+    summary: summaryLine
+  };
+}
+
+function saveSieveTest() {
+  if (!lastSieveComputed) return alert('يرجى إدخال أوزان المناخل أولاً لحساب النتيجة');
+  const matTitle = lastSieveComputed.source ? `${lastSieveComputed.label} (${lastSieveComputed.source})` : lastSieveComputed.label;
+  saveTest('التدرج الحبيبي (السيفات)', matTitle, lastSieveComputed.summary);
 }
 
 function saveTest(type, mat, res) {
@@ -845,10 +1034,10 @@ function renderAll() {
     <div class="bg-slate-900 p-3 rounded-xl flex justify-between items-center gap-3">
       <div>
         <div class="text-xs font-bold text-amber-400">${t.type} — ${t.mat}</div>
-        <div class="text-xs text-white mt-1">${t.res}</div>
+        <div class="text-xs text-white mt-1 leading-relaxed">${t.res}</div>
         <div class="text-[10px] text-slate-400 mt-1">بواسطة: ${t.by} | ${t.time}</div>
       </div>
-      ${admin ? `<button onclick="deleteItem('tests', ${t.id})" class="bg-rose-900 text-rose-200 text-xs px-3 py-1 rounded-lg no-print">حذف</button>` : ''}
+      ${admin ? `<button onclick="deleteItem('tests', ${t.id})" class="bg-rose-900 text-rose-200 text-xs px-3 py-1 rounded-lg shrink-0 no-print">حذف</button>` : ''}
     </div>
   `).join('') || '<p class="text-xs text-slate-500">لا توجد اختبارات مسجلة بعد.</p>';
 
