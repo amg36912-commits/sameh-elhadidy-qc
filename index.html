@@ -8,11 +8,10 @@
 <title>محطة سامح الحديدي للخرسانة الجاهزة وحديد التسليح - بوابة الجودة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
   * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
   input, select, textarea { font-size: 16px !important; }
-  body { background-color: #0b0f19; color: #f8fafc; margin: 0; padding-bottom: 60px; }
+  body { background-color: #0b0f19; color: #f8fafc; margin: 0; padding-bottom: 65px; }
   .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
   .card-dark { background: #131a2a; border: 1px solid #1e293b; border-radius: 16px; }
   @media print {
@@ -51,10 +50,10 @@
       <div>
         <label class="block text-xs text-slate-300 mb-1">المسمى الوظيفي</label>
         <select id="loginRole" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
-          <option value="مدير الجودة">مدير الجودة</option>
-          <option value="مهندس جودة">مهندس جودة</option>
-          <option value="مشرف جودة">مشرف جودة</option>
           <option value="فني معمل">فني معمل</option>
+          <option value="مشرف جودة">مشرف جودة</option>
+          <option value="مهندس جودة">مهندس جودة</option>
+          <option value="مدير الجودة">مدير الجودة</option>
         </select>
       </div>
       <div>
@@ -151,7 +150,7 @@
 
     <!-- شريط التبويبات -->
     <nav class="max-w-7xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto no-print">
-      <button onclick="switchTab('cubes')" id="nav-cubes" class="tab-btn gold-gradient text-black font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">الصب والمكعبات واللوكيشن</button>
+      <button onclick="switchTab('cubes')" id="nav-cubes" class="tab-btn gold-gradient text-black font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">تسجيل صب المواقع والمكعبات واللوكيشن</button>
       <button onclick="switchTab('schedule')" id="nav-schedule" class="tab-btn bg-slate-900 text-slate-300 font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">جدول الشغل وتوزيع الفنيين</button>
       <button onclick="switchTab('tests')" id="nav-tests" class="tab-btn bg-slate-900 text-slate-300 font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">اختبارات الوزن النوعي والحجمي والسيفات</button>
       <button onclick="switchTab('issues')" id="nav-issues" class="tab-btn bg-slate-900 text-slate-300 font-bold text-xs px-4 py-2 rounded-xl whitespace-nowrap">بلاغات ومشكلات الفنيين</button>
@@ -161,42 +160,105 @@
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
-    <!-- 1. قسم الصب والمكعبات واللوكيشن -->
+    <!-- 1. قسم تسجيل صب المواقع والمكعبات والاختبارات الحقلية واللوكيشن -->
     <section id="sec-cubes" class="space-y-6">
-      <div class="card-dark p-5 no-print">
-        <h2 class="text-base font-extrabold text-amber-400 mb-4">تسجيل صب موقع وأخذ مكعبات خرسانية + اللوكيشن</h2>
-        <form onsubmit="addCubeLog(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="card-dark p-5 no-print border-amber-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <label class="block text-xs text-slate-300 mb-1">اسم العميل / الموقع</label>
-            <input type="text" id="cubeClient" required placeholder="مثال: موقع شركة المقاولون - التجمع" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            <h2 class="text-base font-extrabold text-amber-400">نموذج تقرير الفني بالموقع (الصب + الهبوط Slump + المكعبات + اللوكيشن)</h2>
+            <p class="text-xs text-slate-400">يسجل الفني هنا كل بيانات الخرسانة الواصلة للموقع وعدد المكعبات المأخوذة وموقع الصب</p>
+          </div>
+          <span class="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-700/50 px-3 py-1 rounded-full font-bold">متاح لجميع الفنيين بالمواقع</span>
+        </div>
+
+        <form onsubmit="addCubeLog(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <!-- بيانات العميل والموقع -->
+          <div class="md:col-span-2">
+            <label class="block text-xs text-slate-300 mb-1">اسم العميل / الموقع *</label>
+            <input type="text" id="cubeClient" required placeholder="مثال: موقع شركة المقاولون - التجمع الخامس" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
           </div>
           <div>
-            <label class="block text-xs text-slate-300 mb-1">عدد المكعبات المأخوذة</label>
-            <input type="number" id="cubeCount" required min="1" value="6" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">رتبة الخرسانة والعنصر الإنشائي</label>
+            <label class="block text-xs text-slate-300 mb-1">رتبة الخرسانة والعنصر الإنشائي *</label>
             <input type="text" id="cubeGrade" required placeholder="مثال: جهد 350 - سقف الدور الثاني" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
           </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">كمية الخرسانة (م³)</label>
+            <input type="number" step="0.5" id="cubeQty" placeholder="مثال: 45" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+
+          <!-- بيانات الخرسانة الواصلة والمكعبات -->
+          <div>
+            <label class="block text-xs text-amber-300 font-bold mb-1">الخرسانة جاية بـ Slump كام (سم) *</label>
+            <input type="number" step="0.5" id="cubeSlump" required placeholder="مثال: 16" class="w-full bg-slate-900 border border-amber-500/50 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-amber-300 font-bold mb-1">عدد المكعبات اللي أخدتها *</label>
+            <input type="number" id="cubeCount" required min="0" value="6" class="w-full bg-slate-900 border border-amber-500/50 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-sky-300 mb-1">درجة حرارة الخرسانة (°C) *</label>
+            <input type="number" step="0.1" id="cubeTemp" required placeholder="مثال: 27.5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">إضافات بالموقع (إن وجد)</label>
+            <input type="text" id="cubeAdmixture" placeholder="مثال: 2 لتر ملدن / بدون" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+
+          <!-- بيانات البون والخلاطة والمحطة -->
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">رقم البون / الإيصال *</label>
+            <input type="text" id="cubeTicket" required placeholder="مثال: 4582" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">رقم / كود سيارة الخلاطة *</label>
+            <input type="text" id="cubeMixer" required placeholder="مثال: خلاطة 12 / أ ب ج 123" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
           <div class="md:col-span-2">
-            <label class="block text-xs text-slate-300 mb-1">رابط اللوكيشن (خرائط جوجل) أو الإحداثيات</label>
+            <label class="block text-xs text-slate-300 mb-1">رابط اللوكيشن (خرائط جوجل) أو الإحداثيات *</label>
             <div class="flex gap-2">
-              <input type="text" id="cubeLocation" required placeholder="اضغط زر تحديد موقعي تلقائياً أو الصق رابط خرائط جوجل" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+              <input type="text" id="cubeLocation" required placeholder="اضغط تحديد موقعي تلقائياً أو الصق رابط خرائط جوجل" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
               <button type="button" onclick="getGPSLocation()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0">تحديد موقعي GPS</button>
             </div>
           </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">علامة مميزة / رقم تليفون بالموقع</label>
-            <input type="text" id="cubeNotes" placeholder="بجوار بوابة 3 - م. أحمد 010..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+
+          <!-- ملاحظات الموقع -->
+          <div class="md:col-span-4">
+            <label class="block text-xs text-slate-300 mb-1">ملاحظات الفني بالموقع / علامة مميزة / رقم مهندس الموقع</label>
+            <input type="text" id="cubeNotes" placeholder="اكتب أي تفاصيل إضافية (حالة الصب، انتظار، رقم مهندس الموقع 010...)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
           </div>
-          <div class="md:col-span-3">
-            <button type="submit" class="gold-gradient text-black font-extrabold px-6 py-2.5 rounded-xl text-sm">حفظ بيانات الصب والمكعبات واللوكيشن</button>
+
+          <div class="md:col-span-4">
+            <button type="submit" class="gold-gradient text-black font-extrabold px-6 py-3 rounded-xl text-sm shadow-lg">حفظ وإرسال تقرير الموقع والمكعبات</button>
           </div>
         </form>
       </div>
 
+      <!-- ملخص سريع -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="card-dark p-4 text-center">
+          <div class="text-xs text-slate-400">إجمالي المواقع المسجلة</div>
+          <div id="statTotalSites" class="text-xl font-extrabold text-amber-400 mt-1">0</div>
+        </div>
+        <div class="card-dark p-4 text-center">
+          <div class="text-xs text-slate-400">إجمالي المكعبات بالمواقع</div>
+          <div id="statTotalCubes" class="text-xl font-extrabold text-white mt-1">0</div>
+        </div>
+        <div class="card-dark p-4 text-center">
+          <div class="text-xs text-slate-400">مكعبات بانتظار الجلب</div>
+          <div id="statPendingCubes" class="text-xl font-extrabold text-rose-400 mt-1">0</div>
+        </div>
+        <div class="card-dark p-4 text-center">
+          <div class="text-xs text-slate-400">تم استلامها بالمعمل</div>
+          <div id="statCollectedCubes" class="text-xl font-extrabold text-emerald-400 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- سجل التقارير -->
       <div class="card-dark p-5">
-        <h3 class="text-base font-extrabold text-white mb-4">سجل مواقع الصب والمكعبات المطلوب جلبها للمعمل</h3>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-extrabold text-white">سجل تقارير المواقع والمكعبات والهبوط (Slump)</h3>
+          <input type="text" id="searchCubes" oninput="renderAll()" placeholder="بحث باسم العميل أو الفني أو رقم البون..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white w-full sm:w-64 no-print">
+        </div>
         <div id="cubesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
@@ -205,15 +267,30 @@
     <section id="sec-schedule" class="hidden space-y-6">
       <div id="scheduleFormBox" class="card-dark p-5 hidden no-print">
         <h2 class="text-base font-extrabold text-amber-400 mb-4">إضافة توزيع فنيين / جدول تشغيل جديد</h2>
-        <form onsubmit="addScheduleItem(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <input type="text" id="schTechName" required placeholder="اسم الفني" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
-          <input type="text" id="schTask" required placeholder="الموقع أو المهمة المكلف بها" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
-          <select id="schShift" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
-            <option value="وردية صباحية">وردية صباحية</option>
-            <option value="وردية مسائية">وردية مسائية</option>
-            <option value="معمل المحطة">معمل المحطة</option>
-          </select>
-          <button type="submit" class="gold-gradient text-black font-extrabold rounded-xl py-2 text-sm">نشر في الجدول</button>
+        <form onsubmit="addScheduleItem(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">اسم الفني</label>
+            <input type="text" id="schTechName" required placeholder="اسم الفني" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">الموقع أو المهمة</label>
+            <input type="text" id="schTask" required placeholder="الموقع أو المهمة المكلف بها" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">الوردية</label>
+            <select id="schShift" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+              <option value="وردية صباحية">وردية صباحية</option>
+              <option value="وردية مسائية">وردية مسائية</option>
+              <option value="معمل المحطة">معمل المحطة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">ساعة بدء الشغل</label>
+            <input type="time" id="schStartTime" required value="08:00" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full gold-gradient text-black font-extrabold rounded-xl py-2.5 text-sm">نشر في الجدول</button>
+          </div>
         </form>
       </div>
 
@@ -226,8 +303,9 @@
                 <th class="p-3">الفني</th>
                 <th class="p-3">الموقع / المهمة</th>
                 <th class="p-3">الوردية</th>
+                <th class="p-3">موعد بدء الشغل</th>
                 <th class="p-3">بواسطة</th>
-                <th class="p-3">التاريخ والوقت</th>
+                <th class="p-3">تاريخ النشر</th>
                 <th class="p-3 no-print">إجراء</th>
               </tr>
             </thead>
@@ -329,6 +407,38 @@
   </footer>
 </div>
 
+<!-- نافذة تعديل جدول الشغل -->
+<div id="editScheduleModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+  <div class="card-dark w-full max-w-md p-6 space-y-4">
+    <h3 class="text-base font-extrabold text-amber-400">تعديل تكليف وموعد بدء الشغل</h3>
+    <input type="hidden" id="editSchId">
+    <div>
+      <label class="block text-xs text-slate-300 mb-1">اسم الفني</label>
+      <input type="text" id="editSchTechName" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+    </div>
+    <div>
+      <label class="block text-xs text-slate-300 mb-1">الموقع / المهمة</label>
+      <input type="text" id="editSchTask" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+    </div>
+    <div>
+      <label class="block text-xs text-slate-300 mb-1">الوردية</label>
+      <select id="editSchShift" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+        <option value="وردية صباحية">وردية صباحية</option>
+        <option value="وردية مسائية">وردية مسائية</option>
+        <option value="معمل المحطة">معمل المحطة</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-xs text-slate-300 mb-1">ساعة بدء الشغل</label>
+      <input type="time" id="editSchStartTime" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+    </div>
+    <div class="flex gap-2">
+      <button onclick="saveEditedSchedule()" class="flex-1 gold-gradient text-black font-bold py-2 rounded-xl text-xs">حفظ التعديل</button>
+      <button onclick="closeModals()" class="bg-slate-800 text-white px-4 py-2 rounded-xl text-xs">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <!-- نافذة الملف الشخصي -->
 <div id="profileModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
   <div class="card-dark w-full max-w-md p-6 space-y-4">
@@ -386,6 +496,15 @@ function canManageSchedule(user) {
   if (!user) return false;
   if (isSuperAdmin(user)) return true;
   return ['مدير الجودة', 'مهندس جودة', 'مشرف جودة'].includes(user.role);
+}
+
+function formatArabicTime(time24) {
+  if (!time24) return 'غير محدد';
+  const [hStr, mStr] = time24.split(':');
+  let h = parseInt(hStr, 10);
+  const suffix = h >= 12 ? 'م' : 'ص';
+  h = h % 12 || 12;
+  return `${h}:${mStr} ${suffix}`;
 }
 
 // الساعة الحية
@@ -513,17 +632,26 @@ function addCubeLog(e) {
   db.cubes.unshift({
     id: Date.now(),
     client: document.getElementById('cubeClient').value,
-    count: document.getElementById('cubeCount').value,
     grade: document.getElementById('cubeGrade').value,
+    qty: document.getElementById('cubeQty').value,
+    slump: document.getElementById('cubeSlump').value,
+    count: document.getElementById('cubeCount').value,
+    temp: document.getElementById('cubeTemp').value,
+    admixture: document.getElementById('cubeAdmixture').value,
+    ticket: document.getElementById('cubeTicket').value,
+    mixer: document.getElementById('cubeMixer').value,
     location: loc,
     notes: document.getElementById('cubeNotes').value,
     tech: currentUser.name,
+    techRole: currentUser.role,
     time: new Date().toLocaleString('ar-EG'),
     collected: false,
     collectedBy: ''
   });
   e.target.reset();
+  document.getElementById('cubeCount').value = 6;
   saveDB();
+  alert('تم تسجيل تقرير الموقع والمكعبات بنجاح');
 }
 
 function markCubeCollected(id) {
@@ -542,11 +670,37 @@ function addScheduleItem(e) {
     tech: document.getElementById('schTechName').value,
     task: document.getElementById('schTask').value,
     shift: document.getElementById('schShift').value,
+    startTime: document.getElementById('schStartTime').value,
     by: currentUser.name,
     time: new Date().toLocaleString('ar-EG')
   });
   e.target.reset();
+  document.getElementById('schStartTime').value = '08:00';
   saveDB();
+}
+
+function openEditScheduleModal(id) {
+  const item = db.schedule.find(s => s.id === id);
+  if (!item) return;
+  document.getElementById('editSchId').value = item.id;
+  document.getElementById('editSchTechName').value = item.tech;
+  document.getElementById('editSchTask').value = item.task;
+  document.getElementById('editSchShift').value = item.shift;
+  document.getElementById('editSchStartTime').value = item.startTime || '08:00';
+  document.getElementById('editScheduleModal').classList.replace('hidden', 'flex');
+}
+
+function saveEditedSchedule() {
+  const id = Number(document.getElementById('editSchId').value);
+  const item = db.schedule.find(s => s.id === id);
+  if (item) {
+    item.tech = document.getElementById('editSchTechName').value.trim() || item.tech;
+    item.task = document.getElementById('editSchTask').value.trim() || item.task;
+    item.shift = document.getElementById('editSchShift').value;
+    item.startTime = document.getElementById('editSchStartTime').value;
+    saveDB();
+  }
+  closeModals();
 }
 
 function calcSG() {
@@ -614,27 +768,57 @@ function renderAll() {
   }
 
   const admin = isSuperAdmin(currentUser);
+  const schedAllowed = admin || canManageSchedule(currentUser);
 
-  // المكعبات
-  document.getElementById('cubesList').innerHTML = db.cubes.map(c => `
-    <div class="bg-slate-900 border ${c.collected ? 'border-emerald-700/50' : 'border-amber-500/40'} p-4 rounded-xl space-y-2">
-      <div class="flex justify-between items-start">
+  // إحصائيات سريعة
+  const totalSites = db.cubes.length;
+  const totalCubes = db.cubes.reduce((sum, c) => sum + (parseInt(c.count, 10) || 0), 0);
+  const collectedCubes = db.cubes.filter(c => c.collected).reduce((sum, c) => sum + (parseInt(c.count, 10) || 0), 0);
+  const pendingCubes = totalCubes - collectedCubes;
+
+  document.getElementById('statTotalSites').innerText = totalSites;
+  document.getElementById('statTotalCubes').innerText = totalCubes;
+  document.getElementById('statPendingCubes').innerText = pendingCubes;
+  document.getElementById('statCollectedCubes').innerText = collectedCubes;
+
+  const q = (document.getElementById('searchCubes')?.value || '').trim().toLowerCase();
+  const filteredCubes = q ? db.cubes.filter(c =>
+    (c.client || '').toLowerCase().includes(q) ||
+    (c.tech || '').toLowerCase().includes(q) ||
+    (c.ticket || '').toLowerCase().includes(q) ||
+    (c.mixer || '').toLowerCase().includes(q)
+  ) : db.cubes;
+
+  // المكعبات وتقارير المواقع
+  document.getElementById('cubesList').innerHTML = filteredCubes.map(c => `
+    <div class="bg-slate-900 border ${c.collected ? 'border-emerald-700/50' : 'border-amber-500/40'} p-4 rounded-xl space-y-2.5">
+      <div class="flex justify-between items-start gap-2">
         <div>
           <h4 class="font-extrabold text-amber-400 text-sm">${c.client}</h4>
-          <p class="text-xs text-slate-300">${c.grade} • <span class="text-white font-bold">${c.count} مكعبات</span></p>
+          <p class="text-xs text-slate-300">${c.grade} ${c.qty ? `• كمية ${c.qty} م³` : ''}</p>
         </div>
-        <span class="text-[10px] px-2 py-1 rounded-lg ${c.collected ? 'bg-emerald-950 text-emerald-400' : 'bg-amber-950 text-amber-300'}">${c.collected ? 'تم الجلب للمعمل' : 'بانتظار الجلب'}</span>
+        <span class="text-[10px] px-2 py-1 rounded-lg shrink-0 font-bold ${c.collected ? 'bg-emerald-950 text-emerald-400' : 'bg-amber-950 text-amber-300'}">${c.collected ? 'تم الجلب للمعمل' : 'بانتظار الجلب'}</span>
       </div>
-      <p class="text-[11px] text-slate-400">الفني: ${c.tech} | ${c.time}</p>
-      ${c.notes ? `<p class="text-xs text-slate-300">ملاحظة: ${c.notes}</p>` : ''}
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 text-[11px]">
+        <div><span class="text-slate-400 block">الهبوط (Slump):</span><span class="font-extrabold text-amber-300">${c.slump ? c.slump + ' سم' : '-'}</span></div>
+        <div><span class="text-slate-400 block">عدد المكعبات:</span><span class="font-extrabold text-white">${c.count} مكعب</span></div>
+        <div><span class="text-slate-400 block">درجة الحرارة:</span><span class="font-bold text-sky-300">${c.temp ? c.temp + ' °C' : '-'}</span></div>
+        <div><span class="text-slate-400 block">رقم البون:</span><span class="font-bold text-white">${c.ticket || '-'}</span></div>
+        <div><span class="text-slate-400 block">سيارة الخلاطة:</span><span class="font-bold text-emerald-300">${c.mixer || '-'}</span></div>
+        <div><span class="text-slate-400 block">إضافات الموقع:</span><span class="font-bold text-slate-200">${c.admixture || 'بدون'}</span></div>
+      </div>
+
+      <p class="text-[11px] text-slate-400">راصد التقرير: <span class="text-white font-semibold">${c.tech}</span> (${c.techRole || 'فني'}) | ${c.time}</p>
+      ${c.notes ? `<p class="text-xs text-slate-300 bg-slate-950/40 p-2 rounded-lg">ملاحظات الموقع: ${c.notes}</p>` : ''}
       ${c.collectedBy ? `<p class="text-[11px] text-emerald-400">استلام المعمل: ${c.collectedBy}</p>` : ''}
-      <div class="flex flex-wrap gap-2 pt-2 no-print">
-        <a href="${c.location}" target="_blank" class="bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">فتح اللوكيشن على الخريطة</a>
-        ${!c.collected ? `<button onclick="markCubeCollected(${c.id})" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">تأكيد جلب المكعبات</button>` : ''}
+      <div class="flex flex-wrap gap-2 pt-1 no-print">
+        <a href="${c.location}" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg">فتح اللوكيشن على الخريطة</a>
+        ${!c.collected ? `<button onclick="markCubeCollected(${c.id})" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg">تأكيد جلب المكعبات</button>` : ''}
         ${admin ? `<button onclick="deleteItem('cubes', ${c.id})" class="bg-rose-900 text-rose-200 text-xs px-2.5 py-1.5 rounded-lg">حذف</button>` : ''}
       </div>
     </div>
-  `).join('') || '<p class="text-xs text-slate-500">لا توجد مواقع صب مسجلة بعد.</p>';
+  `).join('') || '<p class="text-xs text-slate-500">لا توجد تقارير مواقع مسجلة بعد.</p>';
 
   // جدول الشغل
   document.getElementById('scheduleTable').innerHTML = db.schedule.map(s => `
@@ -642,11 +826,19 @@ function renderAll() {
       <td class="p-3 font-bold text-white">${s.tech}</td>
       <td class="p-3 text-slate-300">${s.task}</td>
       <td class="p-3 text-amber-400">${s.shift}</td>
+      <td class="p-3 font-extrabold text-emerald-400">${formatArabicTime(s.startTime)}</td>
       <td class="p-3 text-slate-400">${s.by}</td>
       <td class="p-3 text-slate-400">${s.time}</td>
-      <td class="p-3 no-print">${(admin || canManageSchedule(currentUser)) ? `<button onclick="deleteItem('schedule', ${s.id})" class="text-rose-400 font-bold">حذف</button>` : '-'}</td>
+      <td class="p-3 no-print">
+        ${schedAllowed ? `
+          <div class="flex gap-2">
+            <button onclick="openEditScheduleModal(${s.id})" class="text-amber-400 font-bold">تعديل</button>
+            <button onclick="deleteItem('schedule', ${s.id})" class="text-rose-400 font-bold">حذف</button>
+          </div>
+        ` : '-'}
+      </td>
     </tr>
-  `).join('');
+  `).join('') || '<tr><td colspan="7" class="p-4 text-center text-slate-500">لا توجد تكليفات في جدول الشغل حالياً.</td></tr>';
 
   // الاختبارات
   document.getElementById('testsList').innerHTML = db.tests.map(t => `
@@ -726,11 +918,12 @@ async function saveCompanySettings() {
 function closeModals() {
   document.getElementById('profileModal').classList.replace('flex', 'hidden');
   document.getElementById('companyModal').classList.replace('flex', 'hidden');
+  document.getElementById('editScheduleModal').classList.replace('flex', 'hidden');
 }
 
 function copyPortalLink() {
   navigator.clipboard?.writeText(window.location.href);
-  alert('تم نسخ رابط الصفحة. لفتحه كرابط دائم على جوجل كروم وإرساله للفريق، ارفع ملف index.html مجاناً على موقع tiiny.host أو app.netlify.com/drop.');
+  alert('تم نسخ رابط الصفحة. لفتحه كرابط دائم على جوجل كروم وإرساله للفريق، ارفع ملف index.html مجاناً على موقع app.netlify.com.');
 }
 
 if (currentUser) initApp();
